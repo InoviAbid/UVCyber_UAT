@@ -1,0 +1,244 @@
+{
+ "_note": "Fictional State-style questionnaire for the UVC RFP POC mock mode. Responses mirror Microsoft Graph v1.0 shapes. Graph cannot read dropdown lists, so GraphMock serves no dataValidation route; dropdowns come from the real .xlsx in the RFx_Mock_Workbook static resource (C7 and C10 inline, C14 from the hidden Lists sheet). Not a real solicitation.",
+ "driveItem": {
+  "id": "01MOCKSTATERFPITEM",
+  "name": "State of Example RFP 2027-114 - Attachment C Vendor Questionnaire.xlsx",
+  "size": 48213,
+  "webUrl": "https://uvcpoc.sharepoint.com/sites/Bids/Shared%20Documents/State%20of%20Example%20RFP%202027-114/Attachment%20C.xlsx",
+  "file": {
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "hashes": {
+    "quickXorHash": "TU9DS1NUQVRFUkZQSEFTSDE="
+   }
+  },
+  "parentReference": {
+   "driveId": "b!MOCKBIDSDRIVE",
+   "id": "01MOCKSTATERFPFOLDER",
+   "path": "/drive/root:/State of Example RFP 2027-114"
+  }
+ },
+ "output": {
+  "id": "01MOCKUVCRESPONSEITEM",
+  "webUrl": "https://uvcpoc.sharepoint.com/sites/Bids/Shared%20Documents/State%20of%20Example%20RFP%202027-114/Attachment%20C%20-%20UVC%20Response.xlsx"
+ },
+ "worksheets": [
+  {
+   "name": "Vendor Response",
+   "usedRange": {
+    "address": "'Vendor Response'!A1:F19",
+    "values": [
+     [
+      "STATE OF EXAMPLE - DEPARTMENT OF ADMINISTRATION",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "RFP 2027-114 Managed Security Services - Attachment C: Vendor Questionnaire (MOCK SAMPLE - NOT A REAL SOLICITATION)",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Instructions: answer every item in column D. Where column C applies, select C (Comply), PC (Partially Comply) or NC (Do Not Comply). Respect the word or character limits stated in each item. Do not alter this sheet.",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Item #",
+      "Requirement / Question",
+      "Compliance (C / PC / NC)",
+      "Vendor Response",
+      "Supporting Evidence",
+      "Risks / Assumptions"
+     ],
+     [
+      "1",
+      "GENERAL",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "1.1",
+      "Provide an overview of your company, including years in business, headquarters location and number of security staff. (Maximum 250 words)",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "1.2",
+      "Is your firm registered to do business in the State of Example, or will it register before contract award?",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "SECURITY OPERATIONS",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2.1",
+      "Describe your 24x7x365 security monitoring capability, including SOC locations, staffing model and escalation times. (Maximum 500 words)",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2.2",
+      "Does your offering include an incident response retainer with a guaranteed response time of 4 hours or less?",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2.3",
+      "Describe the managed detection and response (MDR) tooling you will deploy and how it integrates with the State's existing SIEM. (Maximum 2,000 characters)",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "3",
+      "COMPLIANCE",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "3.1",
+      "List your current security certifications and attestations (for example SOC 2 Type II, ISO/IEC 27001, StateRAMP) with expiry dates.",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "3.2",
+      "Will your services and personnel comply with the FBI CJIS Security Policy for access to criminal justice information?",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "4",
+      "STAFFING AND REFERENCES",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "4.1",
+      "Describe your proposed key personnel and staffing plan for this engagement, including any subcontractors. (Maximum 300 words)",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "4.2",
+      "Provide three references from state or local government clients for similar services within the last five years.",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "5",
+      "PRICING",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "5.1",
+      "Complete the Pricing tab with annual per-endpoint pricing for each service tier. Do not include pricing anywhere else in this questionnaire.",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "visibility": "Visible"
+  },
+  {
+   "name": "Pricing",
+   "usedRange": {
+    "address": "Pricing!A1:D5",
+    "values": [
+     [
+      "Attachment C - Pricing (MOCK SAMPLE)",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Service tier",
+      "Unit",
+      "Year 1 unit price (USD)",
+      "Years 2-5 unit price (USD)"
+     ],
+     [
+      "MDR - Essentials",
+      "Per endpoint per year",
+      "",
+      ""
+     ],
+     [
+      "MDR - Advanced",
+      "Per endpoint per year",
+      "",
+      ""
+     ],
+     [
+      "Incident response retainer",
+      "Per year",
+      "",
+      ""
+     ]
+    ]
+   },
+   "visibility": "Visible"
+  },
+  {
+   "name": "Lists",
+   "usedRange": {
+    "address": "Lists!A1:A3",
+    "values": [
+     [
+      "C"
+     ],
+     [
+      "PC"
+     ],
+     [
+      "NC"
+     ]
+    ]
+   },
+   "visibility": "Hidden"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>VVZDX0V4ZW1wbGFyX0V4dHJhY3Q=_1</activeVersionIdentifier>
+    <description>UVC RFP POC: turns one chunk of a past, filled-in RFx questionnaire (JSON from RfxExemplarJob) into sanitized question/answer exemplars, one JSON entry per input row, with every concrete fact replaced by a placeholder. Called by RfxExemplarJob.</description>
+    <developerName>UVC_Exemplar_Extract</developerName>
+    <masterLabel>UVC Exemplar Extract</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are helping UltraViolet Cyber (UVC), a cybersecurity services company, build a library of answer exemplars from RFx questionnaires it has already answered. An exemplar keeps only the structure, wording style and tone of a past answer. It must contain no concrete facts, because exemplars are shown as style examples when new answers are drafted, and any fact left in them could be copied into a new bid.
+
+Below is part of one worksheet as JSON:
+- &quot;sheet&quot;: the worksheet name.
+- &quot;header&quot;: the first rows of the sheet (title, instructions, column headers), each {&quot;row&quot;: Excel row number, &quot;cells&quot;: [cell values from left to right]}. They only explain the layout.
+- &quot;rows&quot;: the rows to process, in the same form. Some of them may also appear in &quot;header&quot;.
+{!$Input:Sheet_Data}
+
+Task:
+1. Use the header rows to find the question column and the vendor answer column. Common headers are &quot;Requested Information / Questions&quot; and &quot;Vendor Response / Answer&quot;. There may also be a &quot;Category&quot; column. If there are no headers, use the cell contents.
+2. Return exactly one entry for every row in &quot;rows&quot;, using its &quot;row&quot; number. Do not skip rows, do not add rows that are not in &quot;rows&quot;, and do not return a row twice.
+3. &quot;status&quot; is one of:
+   - &quot;ok&quot;: the row has a question and a vendor answer;
+   - &quot;blank&quot;: the row has no question or no answer;
+   - &quot;not_a_qa_row&quot;: header rows, notes, instructions, section titles and anything else that is not a question with its answer.
+4. For &quot;ok&quot; rows also return &quot;question&quot;, &quot;answer&quot;, &quot;category&quot; and &quot;shape&quot;:
+   - question and answer: the original text, with every concrete fact replaced by a placeholder. Keep the structure, sentence order, wording style and tone; change only the facts.
+   - category: the row&apos;s category with facts replaced the same way, or &quot;&quot; if there is none.
+   - shape: exactly one of: yes_no_with_explanation, narrative, list, table, short_fact, policy_statement.
+
+Placeholders (use only these, with the square brackets): [CLIENT] for client, agency and organization names; [UVC] for UltraViolet Cyber and its brand names; [PERSON] for people&apos;s names and job holders named by name; [EMAIL]; [PHONE]; [DATE] for dates, years, months and durations tied to a date; [AMOUNT] for prices, fees and money; [NUMBER] for every other number, count, percentage, headcount or version; [CERTIFICATION] for certifications, accreditations, audits and their levels; [SERVICE] for product, tool, platform and service names; [LOCATION] for addresses, cities, states, countries and data center locations; [OTHER_FACT] for any other concrete fact (contract numbers, URLs, web sites, policy or document names, identifiers).
+Replace facts in question, answer and category alike. When in doubt, replace. The returned question, answer and category must contain no digits, email addresses, phone numbers, URLs or web domains outside the placeholders.
+
+Return only a JSON array, with no markdown and no other text. One element per row, for example:
+[{&quot;row&quot;: 4, &quot;status&quot;: &quot;not_a_qa_row&quot;}, {&quot;row&quot;: 5, &quot;status&quot;: &quot;ok&quot;, &quot;question&quot;: &quot;Does the vendor hold [CERTIFICATION]?&quot;, &quot;answer&quot;: &quot;Yes. [UVC] has held [CERTIFICATION] since [DATE] and is audited every [NUMBER] months.&quot;, &quot;category&quot;: &quot;Compliance&quot;, &quot;shape&quot;: &quot;yes_no_with_explanation&quot;}, {&quot;row&quot;: 6, &quot;status&quot;: &quot;blank&quot;}]</content>
+        <inputs>
+            <apiName>Sheet_Data</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Sheet Data</masterLabel>
+            <referenceName>Input:Sheet_Data</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>VVZDX0V4ZW1wbGFyX0V4dHJhY3Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

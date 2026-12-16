@@ -1,0 +1,202 @@
+{
+ "schema_version": "4.0",
+ "metadata": {
+  "note": "fixture"
+ },
+ "catalog_policies": {
+  "x": 1
+ },
+ "field_definitions": {
+  "y": {
+   "z": 1
+  }
+ },
+ "company": {
+  "deliverables_report_boilerplate": "Boilerplate for deliverables_report_boilerplate.",
+  "deliverables_acceptance_boilerplate": "Boilerplate for deliverables_acceptance_boilerplate.",
+  "deliverables_revalidation_boilerplate": "Boilerplate for deliverables_revalidation_boilerplate.",
+  "scheduling_standard_boilerplate": "Boilerplate for scheduling_standard_boilerplate.",
+  "scheduling_legal_boilerplate": "Boilerplate for scheduling_legal_boilerplate.",
+  "loc_and_travel_remote_only": "Boilerplate for loc_and_travel_remote_only.",
+  "loc_and_travel_remote_first": "Boilerplate for loc_and_travel_remote_first.",
+  "loc_and_travel_onsite_first": "Boilerplate for loc_and_travel_onsite_first.",
+  "staffing_standard_boilerplate": "Boilerplate for staffing_standard_boilerplate.",
+  "delivery_sla_risk_boilerplate": "Boilerplate for delivery_sla_risk_boilerplate.",
+  "service_description_detailed_operating_model_intro": "Boilerplate for service_description_detailed_operating_model_intro.",
+  "proposal_disclaimer": "This proposal is for discussion only. Fees are quoted at USD 5,000 per engagement. Terms remain subject to agreement.",
+  "invoicing_terms": "INVOICING-TERMS-TEXT net 30.",
+  "oss_pricing_guidance": "OSS-PRICING-GUIDANCE-TEXT",
+  "sales_currency": "USD",
+  "marketing": {
+   "mission": "Protect our customers.",
+   "company_description": "UltraViolet Cyber is a security company.",
+   "value_prop": "VALUE-PROP-TEXT"
+  }
+ },
+ "offerings": {
+  "off_a": {
+   "nm": "Alpha Service",
+   "short_nm": "Alpha short_nm text.",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Ada Lovelace",
+   "aliases": [
+    "Alpha",
+    "A-Team"
+   ],
+   "cat": "Alpha cat text.",
+   "sub": "Alpha sub text.",
+   "offering_role": "Alpha offering_role text.",
+   "service_line_ids": [
+    "sl_one",
+    "sl_two"
+   ],
+   "desc": "Alpha desc text.",
+   "short_desc": "Alpha short_desc text.",
+   "detailed_desc": "Alpha detailed_desc text.",
+   "service_concept": "Alpha service_concept text.",
+   "meth": "Alpha meth text.",
+   "del": "Alpha del text.",
+   "dur": "Alpha dur text.",
+   "scope": "Alpha scope text.",
+   "scope_in": "Alpha scope_in text.",
+   "scope_out": "Alpha scope_out text.",
+   "sla": "Alpha sla text.",
+   "onboarding": "Alpha onboarding text.",
+   "cust_resp": "Alpha cust_resp text.",
+   "customer_inputs": "Alpha customer_inputs text.",
+   "prereqs": "Alpha prereqs text.",
+   "assumptions": "Alpha assumptions text.",
+   "limitations": "Alpha limitations text.",
+   "frameworks": "Alpha frameworks text.",
+   "regulations": "Alpha regulations text.",
+   "tech": "Alpha tech text.",
+   "technical_requirements": "Alpha technical_requirements text.",
+   "cert": "Alpha cert text.",
+   "kpis": "Alpha kpis text.",
+   "proof_points": "Alpha proof_points text.",
+   "staffing": "Alpha staffing text.",
+   "escalate_when": "Escalate to the practice lead for novel scope."
+  },
+  "off_b": {
+   "nm": "Bravo Service",
+   "short_nm": "Bravo",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Grace Hopper",
+   "desc": "Bravo description.",
+   "scope": "Bravo scope text.",
+   "cert": "~NOT_APPLICABLE~",
+   "limitations": "~BLANK~",
+   "pricing_notes": "Starts at EUR 4,500 PRICINGNOTE-ALPHA for the base package.",
+   "px_factors": "Price depends on PXFACTOR-ALPHA endpoints.",
+   "upsell": "UPSELL-ALPHA add on.",
+   "commercialization": "COMMERCIAL-ALPHA model.",
+   "icp": "ICP-ALPHA mid-market.",
+   "new_price_field": "NEWPRICE-7777 $9,999"
+  },
+  "off_c": {
+   "nm": "Charlie Service",
+   "short_nm": "Charlie",
+   "lifecycle_status": "retired",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Alan Turing",
+   "desc": "Charlie retired description."
+  },
+  "off_d": {
+   "nm": "Delta Service",
+   "short_nm": "Delta",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": null,
+   "frameworks": [
+    "NIST 800-53",
+    "ISO 27001"
+   ],
+   "desc": {
+    "text": "object valued description"
+   },
+   "escalate_when": "Escalate pricing questions to the deal desk.",
+   "proof_points": "Saved $3.3 million. Ran 240 days per year.",
+   "short_desc": "Delta short.",
+   "limitations": "~NONE_DOC~"
+  },
+  "off_e": {
+   "nm": "Echo Service",
+   "short_nm": "Echo",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Katherine Johnson",
+   "scope": "Covers 10 hosts. Get 20% off the first year. Priced at USD 100 per host. Billed per seat. Delivered per month."
+  },
+  "off_f": {
+   "nm": "Service $500",
+   "short_nm": "Service",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Ada Lovelace",
+   "desc": "Foxtrot description."
+  },
+  "off_g": {
+   "nm": "Golf Service",
+   "short_nm": "Golf",
+   "lifecycle_status": "active",
+   "status": "approved",
+   "version": "2",
+   "updated_dt": "2026-11-01",
+   "owner": "Ada $5",
+   "aliases": [
+    "Gold USD 100"
+   ],
+   "desc": "Golf description."
+  }
+ },
+ "skus": {
+  "sku_3d_6m_global": {
+   "offering_id": "off_a",
+   "list_price": 12000,
+   "currency": "USD"
+  },
+  "sku_3d_12m_global": {
+   "offering_id": "off_b",
+   "list_price": 22000
+  }
+ },
+ "pricing_tiers": {
+  "tier_1": {
+   "price": 100
+  }
+ },
+ "portfolio": {
+  "p": [
+   1,
+   2
+  ]
+ },
+ "offering_lifecycle_events": {
+  "evt_1": {
+   "offering_id": "off_old",
+   "event_type": "retired",
+   "reason": "Sunset",
+   "occurred_at": "2026-08-20T22:15:05Z"
+  },
+  "evt_2": {
+   "offering_id": "off_a",
+   "event_type": "created",
+   "reason": "New",
+   "occurred_at": "2026-01-01T00:00:00Z"
+  }
+ }
+}

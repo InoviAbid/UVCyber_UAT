@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</contentType>
+    <description>UVC RFP POC mock kit: the fictional State questionnaire as a real .xlsx (same cells as RFx_Mock_Kit), served by GraphMock for file downloads. Holds the dropdown lists: C7 and C10 inline, C14 referencing the hidden Lists sheet.</description>
+</StaticResource>

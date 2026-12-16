@@ -1,0 +1,91 @@
+<template>
+    <lightning-card title="RFx Response" icon-name="standard:proposal">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh RFx status"
+            title="Refresh"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:elseif={state}>
+                <div class="slds-grid slds-grid_vertical-align-center slds-wrap slds-m-bottom_small">
+                    <span class="slds-text-title slds-m-right_x-small">RFx Status</span>
+                    <span class={badgeClass}>{state.status}</span>
+                    <template lwc:if={state.busy}>
+                        <div class="slds-is-relative slds-m-left_medium" style="width: 2rem; height: 1.5rem">
+                            <lightning-spinner alternative-text="Job running" size="x-small"></lightning-spinner>
+                        </div>
+                        <span class="slds-text-body_small slds-text-color_weak">Running; this refreshes on its own.</span>
+                        <template lwc:if={state.progress}><span class="slds-text-body_small slds-m-left_x-small">{state.progress}</span></template>
+                    </template>
+                </div>
+
+                <template lwc:if={hasCounts}>
+                    <ul class="slds-list_horizontal slds-has-dividers_left slds-m-bottom_small">
+                        <template for:each={counts} for:item="c">
+                            <li key={c.key} class="slds-item">{c.label}</li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">No RFx Questions yet. Paste the SharePoint link in RFx File URL, then Read RFP.</p>
+                </template>
+
+                <template lwc:if={state.outputUrl}>
+                    <p class="slds-m-bottom_small">
+                        Response file:
+                        <a href={state.outputUrl} target="_blank" rel="noopener noreferrer">open in SharePoint</a>
+                    </p>
+                </template>
+
+                <template lwc:if={state.lastError}>
+                    <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                        <p class="slds-text-title slds-m-bottom_xx-small">Last message</p>
+                        <p class="slds-text-body_small" style="white-space: pre-wrap">{state.lastError}</p>
+                    </div>
+                </template>
+
+                <lightning-button-group>
+                    <lightning-button label="Read RFP" icon-name="utility:download" onclick={handleRead} disabled={disabled}></lightning-button>
+                    <lightning-button label="Draft Responses" icon-name="utility:magicwand" onclick={handleDraft} disabled={disabled}></lightning-button>
+                    <lightning-button label="Build File" icon-name="utility:file" onclick={handleBuild} disabled={disabled}></lightning-button>
+                </lightning-button-group>
+                <template lwc:if={showRetag}><lightning-button class="slds-m-left_small" variant="neutral" label="Retag Offerings" icon-name="utility:refresh" onclick={handleRetag} disabled={disabled}></lightning-button></template>
+                <lightning-button class="slds-m-left_small" variant="destructive-text" label="Approve All (Demo)" icon-name="utility:approval" onclick={handleApproveAll} disabled={approveDisabled}></lightning-button>
+                <template lwc:if={approving}>
+                    <div class="slds-is-relative slds-m-left_small" style="display: inline-block; width: 2rem; height: 1.5rem; vertical-align: middle">
+                        <lightning-spinner alternative-text="Approving questions" size="x-small"></lightning-spinner>
+                    </div>
+                    <span class="slds-text-body_small slds-text-color_weak">Approving questions...</span>
+                </template>
+
+                <template lwc:if={showRunnerNote}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                        Read, Draft and Build need the RFx File Runner permission set. You can still redraft and submit your own items.
+                    </p>
+                </template>
+                <template lwc:if={catalogLine}>
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-top_small">
+                        <span class="slds-text-body_small">{catalogLine}</span>
+                        <template lwc:if={showSync}>
+                            <lightning-button class="slds-m-left_small" variant="base" label="Sync catalog" icon-name="utility:sync" onclick={handleSyncCatalog} disabled={syncDisabled}></lightning-button>
+                        </template>
+                    </div>
+                    <template lwc:if={catalogMessage}>
+                        <p class="slds-text-body_small slds-text-color_weak" style="white-space: pre-wrap">{catalogMessage}</p>
+                    </template>
+                </template>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                    Only approved responses go into the response file.
+                </p>
+            </template>
+            <template lwc:else>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

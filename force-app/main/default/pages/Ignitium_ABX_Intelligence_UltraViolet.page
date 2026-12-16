@@ -1,0 +1,36 @@
+<apex:page controller="ignitiumDomainControllerUltraViolet"
+           showHeader="false"
+           cache="false"
+           action="{!authorizeAndAuthenticate}">
+
+    <apex:outputPanel rendered="{!embedToken != null}">
+
+        <form id="embedform"
+              action="https://public.domo.com/embed/pages/{!embed_id}?domain={!ignitiumDomain}"
+              method="post"
+              target="domoFrame">
+            <input type="hidden" name="embedToken" value="{!embedToken}"/>
+        </form>
+
+        <iframe name="domoFrame"
+                src="about:blank"
+                width="1248"
+                height="1620"
+                marginheight="0"
+                marginwidth="0"
+                frameborder="0"></iframe>
+
+        <script>
+            (function () {
+                var f = document.getElementById("embedform");
+                if (f) { f.submit(); }
+            })();
+        </script>
+
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!embedToken == null}">
+        <p>Loading...</p>
+    </apex:outputPanel>
+
+</apex:page>
