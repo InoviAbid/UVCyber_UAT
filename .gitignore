@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+
+# Local Salesforce CLI and tool files
+.sf/
+.sfdx/
+.superpowers/
+node_modules/
+
+# Local-only folders: do not publish
+/RefFiles/
+/Inovi RFP Agentforce/
+/docs/
+
+# Contains a hardcoded credential: remove these two lines once it is moved to a Named Credential
+/force-app/main/default/classes/ignitiumDomainControllerUltraViolet.cls
+/force-app/main/default/classes/ignitiumDomainControllerUltraViolet.cls-meta.xml
